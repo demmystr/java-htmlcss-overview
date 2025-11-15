@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>iOS Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .calculator {
+            width: 350px;
+            padding: 20px;
+            border-radius: 25px;
+            background: #111;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+        }
+
+        .display {
+            width: 100%;
+            height: 80px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 48px;
+            text-align: right;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            height: 70px;
+            border: none;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:active {
+            transform: scale(0.92);
+        }
+
+        .gray {
+            background: #a5a5a5;
+            color: black;
+        }
+
+        .dark {
+            background: #333;
+            color: white;
+        }
+
+        .orange {
+            background: #ff9500;
+            color: white;
+        }
+
+        .zero {
+            grid-column: span 2;
+            border-radius: 40px;
+            justify-content: flex-start;
+            padding-left: 28px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" class="display" id="display" disabled>
+
+    <div class="buttons">
+
+        <button class="gray" onclick="clearAll()">C</button>
+        <button class="gray" onclick="backspace()">⌫</button>
+        <button class="gray" onclick="append('%')">%</button>
+        <button class="orange" onclick="append('/')">÷</button>
+
+        <button class="dark" onclick="append('7')">7</button>
+        <button class="dark" onclick="append('8')">8</button>
+        <button class="dark" onclick="append('9')">9</button>
+        <button class="orange" onclick="append('*')">×</button>
+
+        <button class="dark" onclick="append('4')">4</button>
+        <button class="dark" onclick="append('5')">5</button>
+        <button class="dark" onclick="append('6')">6</button>
+        <button class="orange" onclick="append('-')">−</button>
+
+        <button class="dark" onclick="append('1')">1</button>
+        <button class="dark" onclick="append('2')">2</button>
+        <button class="dark" onclick="append('3')">3</button>
+        <button class="orange" onclick="append('+')">+</button>
+
+        <button class="dark zero" onclick="append('0')">0</button>
+        <button class="dark" onclick="append('.')">.</button>
+        <button class="orange" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function append(value) {
+        // block ++, --, **, //, etc.
+        const last = display.value.slice(-1);
+        if ("+-*/%".includes(value) && "+-*/%".includes(last)) return;
+
+        display.value += value;
+    }
+
+    function clearAll() {
+        display.value = "";
+    }
+
+    function backspace() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            if (display.value.includes('/0')) {
+                display.value = "Помилка";
+                return;
+            }
+
+            let result = eval(display.value);
+
+            if (!isFinite(result)) {
+                display.value = "Помилка";
+                return;
+            }
+
+            display.value = result;
+        } catch {
+            display.value = "Помилка";
+        }
+    }
+</script>
+
+</body>
+</html>
